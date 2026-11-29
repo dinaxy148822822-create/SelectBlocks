@@ -3,7 +3,7 @@ Label: sayadev
 Suite: stable
 Codename: selectblocks-rootful
 Version: 1.2.0
-Date: Sat, 28 Nov 2026 12:58:56 GMT
+Date: Sun, 29 Nov 2026 13:23:26 GMT
 Architectures: iphoneos-arm
 Components: main
 Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/icon-7c92cd9bb0af.png
