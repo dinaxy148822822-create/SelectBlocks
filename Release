@@ -3,7 +3,7 @@ Label: sayadev
 Suite: stable
 Codename: selectblocks-rootless
 Version: 1.2.0
-Date: Sun, 29 Nov 2026 13:23:27 GMT
+Date: Mon, 30 Nov 2026 15:26:14 GMT
 Architectures: iphoneos-arm64
 Components: main
 Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/icon-7c92cd9bb0af.png
