@@ -315,6 +315,24 @@ class RepositoryTests(unittest.TestCase):
         self.assertNotIn('/*REPOSITORY_DATA*/', page)
         self.assertIn('\\u003c/script>', page)
 
+    def test_pinned_selectpacman_metadata(self):
+        from extra_packages import PINNED, validate_pinned_metadata
+        self.assertEqual(PINNED['repository'], 'dinaxy148822822-create/SelectPacman')
+        self.assertEqual(set(PINNED['variants']), set(CHANNELS))
+        for variant, spec in PINNED['variants'].items():
+            self.assertRegex(spec['sha256'], r'^[0-9a-f]{64}$')
+            self.assertEqual(spec['architecture'], CHANNELS[variant]['arch'])
+            meta = {'Package': 'local.selectpacman', 'Name': 'SelectPacman', 'Version': PINNED['version'], 'Architecture': spec['architecture'], 'Depends': ', '.join(spec['requires']) + ', mobilesubstrate'}
+            validate_pinned_metadata(meta, variant)
+            wrong_arch = 'iphoneos-arm' if spec['architecture'] == 'iphoneos-arm64' else 'iphoneos-arm64'
+            with self.assertRaisesRegex(ValueError, 'architecture'):
+                validate_pinned_metadata(dict(meta, Architecture=wrong_arch), variant)
+            with self.assertRaisesRegex(ValueError, 'firmware'):
+                validate_pinned_metadata(dict(meta, Depends='mobilesubstrate'), variant)
+            with self.assertRaisesRegex(ValueError, 'identifier'):
+                validate_pinned_metadata(dict(meta, Package='local.selectblocks'), variant)
+        self.assertIn('firmware (<< 14.0)', PINNED['variants']['rootful-legacy']['requires'])
+
 
 if __name__ == '__main__':
     main()
