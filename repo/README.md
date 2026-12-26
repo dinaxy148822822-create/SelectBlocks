@@ -12,7 +12,7 @@
 
 Откройте страницу на iPhone, выберите свой вариант и нажмите Sileo или Zebra. Либо вручную добавьте соответствующий адрес в «Источники». Не добавляйте все варианты одновременно. Адрес github.com — это исходники, а не APT-источник.
 
-Источник содержит SelectBlocks из последнего обычного релиза и SelectPacman 1.0.0 — отдельный закреплённый релиз `dinaxy148822822-create/SelectPacman`, байты которого сверяются с SHA-256 при каждой сборке. Индекс обновляется автоматически при новом релизе SelectBlocks или успешном Build DEB; предусмотрены ручной и ежедневный запуск. Требования iOS берутся из пакетов. Rootless и rootful не взаимозаменяемы.
+Источник содержит SelectBlocks из последнего обычного релиза и SelectPacman 1.1.0 — отдельный закреплённый релиз `dinaxy148822822-create/SelectPacman`, байты которого сверяются с SHA-256 при каждой сборке. Индекс обновляется автоматически при новом релизе SelectBlocks или успешном Build DEB; предусмотрены ручной и ежедневный запуск. Требования iOS берутся из пакетов. Rootless и rootful не взаимозаменяемы.
 
 **Безопасность:** индексы содержат SHA-256/SHA-512 и размещаются по HTTPS, но пока не подписаны GPG. Это не замена криптографической подписи. Не отключайте проверки APT глобально. Если политика вашего клиента требует подпись, этот источник пока не подходит.
 
@@ -28,7 +28,7 @@
 
 The canonical APT source URLs are the GitHub Pages URLs in the table above — no `raw.githubusercontent.com` dependency. Open the page on your iPhone, choose the matching variant and tap Sileo or Zebra, or paste its URL into Sources. Do not add all variants simultaneously.
 
-The source indexes SelectBlocks from its latest stable GitHub release plus SelectPacman 1.0.0, a separately pinned release from `dinaxy148822822-create/SelectPacman` whose bytes are checked against SHA-256 on every build. Publication runs after a new SelectBlocks release or a successful Build DEB workflow, with manual and daily refresh options. Firmware requirements come from the packages themselves.
+The source indexes SelectBlocks from its latest stable GitHub release plus SelectPacman 1.1.0, a separately pinned release from `dinaxy148822822-create/SelectPacman` whose bytes are checked against SHA-256 on every build. Publication runs after a new SelectBlocks release or a successful Build DEB workflow, with manual and daily refresh options. Firmware requirements come from the packages themselves.
 
 **Security:** indexes provide SHA-256/SHA-512 hashes over HTTPS, but are not GPG-signed yet. Never disable APT security checks globally. Clients whose policy requires signatures cannot use this unsigned source as-is.
 

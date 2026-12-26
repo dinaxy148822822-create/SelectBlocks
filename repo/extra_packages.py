@@ -14,26 +14,26 @@ import urllib.request
 
 PINNED = {
     'repository': 'dinaxy148822822-create/SelectPacman',
-    'tag': 'v1.0.0',
-    'version': '1.0.0',
+    'tag': 'v1.1.0',
+    'version': '1.1.0',
     'package': 'local.selectpacman',
     'name': 'SelectPacman',
     'variants': {
         'rootless': {
-            'file': 'SelectPacman_1.0.0_rootless.deb',
-            'sha256': 'fa508aec07264d1cbe7f0e8e92063d32723539267f5f59209a7d3540f7789ad6',
+            'file': 'SelectPacman_1.1.0_rootless.deb',
+            'sha256': '5f017c5707e859eeafd14c905c81279a13ea859dad5bc4248ce148407a46cb48',
             'architecture': 'iphoneos-arm64',
             'requires': ('firmware (>= 15.0)',),
         },
         'rootful': {
-            'file': 'SelectPacman_1.0.0_rootful.deb',
-            'sha256': 'ea2dc522ebebf6f22416191ca987887a12fccdbd4f64af04b69cc7a87c2e7bb5',
+            'file': 'SelectPacman_1.1.0_rootful.deb',
+            'sha256': 'd992b56c9dbb07a2f0876322d4ff541bddc3c56183fd7fb44b7cdb34d6686836',
             'architecture': 'iphoneos-arm',
             'requires': ('firmware (>= 14.0)',),
         },
         'rootful-legacy': {
-            'file': 'SelectPacman_1.0.0_rootful-legacy.deb',
-            'sha256': 'bdc0fc61524609510a42f5b2f5e48f717c2d45aec3e178d1762619d3306a62d5',
+            'file': 'SelectPacman_1.1.0_rootful-legacy.deb',
+            'sha256': '4bd46e42e97a7b0f013c4a711e04d357c28e117f279b538504da09c60af4b692',
             'architecture': 'iphoneos-arm',
             'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
         },
