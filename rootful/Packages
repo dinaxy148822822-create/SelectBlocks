@@ -16,3 +16,21 @@ SHA512: b490b8fc5519b9a4e4fc7546e2855ac8bb6377b8550b476525d3deb93a43dbb7fe354796
 Depiction: https://dinaxy148822822-create.github.io/SelectBlocks/rootful/
 Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/package-icon-290af1fe6368.png
 
+Package: local.selectpacman
+Name: SelectPacman
+Description: Maze-chase arcade game with chiptune effects and multilingual selection triggers. rootful iOS 14+; arm64 and modern arm64e.
+Maintainer: Local Build
+Author: Local Build
+Section: Tweaks
+Depends: firmware (>= 14.0), mobilesubstrate
+Architecture: iphoneos-arm
+Version: 1.0.0
+Installed-Size: 308
+Filename: pool/SelectPacman_1.0.0_rootful.deb
+Size: 52878
+MD5sum: 377f05b6ec1363a0ccb7870b8ed1f347
+SHA256: ea2dc522ebebf6f22416191ca987887a12fccdbd4f64af04b69cc7a87c2e7bb5
+SHA512: cf980b481b41e6be39f3aab9c05478e97c132847ff751937d22bfe5a8f6a60d521b6601a65d43b1eb967e875b155a2d7ef93ca36a6c7797e47f3d4be599de3e5
+Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/selectpacman-icon-ff8f17005b03.png
+Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0
+
