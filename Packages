@@ -24,13 +24,13 @@ Author: Local Build
 Section: Tweaks
 Depends: firmware (>= 15.0), mobilesubstrate
 Architecture: iphoneos-arm64
-Version: 1.0.0
-Installed-Size: 308
-Filename: pool/SelectPacman_1.0.0_rootless.deb
-Size: 53070
-MD5sum: 62391a23b9b21632ffc8463ac3e8b5e7
-SHA256: fa508aec07264d1cbe7f0e8e92063d32723539267f5f59209a7d3540f7789ad6
-SHA512: 04f1a40722220d1e4ccc05a55185bc495325681a9e083c4e1ef13c630f69385ba8572afc7b6103dcdd2eb3e302084c26f6b7c8e8372db95b6ef46e7d1f684038
+Version: 1.1.0
+Installed-Size: 360
+Filename: pool/SelectPacman_1.1.0_rootless.deb
+Size: 57706
+MD5sum: dc154d4f789aab33c2a84719c565cc3d
+SHA256: 5f017c5707e859eeafd14c905c81279a13ea859dad5bc4248ce148407a46cb48
+SHA512: 44cb7b4ba161e67b050bf4ae534feda040f61baa9ebac4d4125b9c4244c2c071aa96914f54ea19d4dbeade8f8963de3d30d6e891d790f710ee87e750050c3e6d
 Icon: https://dinaxy148822822-create.github.io/SelectBlocks/selectpacman-icon-ff8f17005b03.png
-Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0
+Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.1.0
 
