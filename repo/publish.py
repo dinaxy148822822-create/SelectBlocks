@@ -48,14 +48,20 @@ with tempfile.TemporaryDirectory(prefix='selectblocks-apt-') as temp:
         git('commit', '-m', 'Publish SelectBlocks APT ' + config['version'])
         git('push', 'origin', 'HEAD:refs/heads/apt')
 
+    # Canonical package/page links target GitHub Pages. Verify the raw apt
+    # mirror here because it is reachable from CI before Pages deploys; the
+    # deploy job verifies live GitHub Pages bytes with repo/verify_pages.py.
+    raw_base = 'https://raw.githubusercontent.com/' + repository.lower() + '/apt/'
     requests = []
     for entry in config['entries'] + config.get('extra_packages', []):
-        folder = site / CHANNELS[entry['variant']]['path']
+        suffix = CHANNELS[entry['variant']]['path']
+        folder = site / suffix
+        verify_root = raw_base + (suffix + '/' if suffix else '')
         package_name = entry['file'].rsplit('/', 1)[1]
         icon_name = entry['icon'].rsplit('/', 1)[1]
         package_icon_name = entry['package_icon'].rsplit('/', 1)[1]
         for name in ('Release', 'Packages', 'Packages.gz', 'pool/' + package_name, icon_name, package_icon_name):
-            requests.append((entry['url'] + name, (folder / name).read_bytes()))
+            requests.append((verify_root + name, (folder / name).read_bytes()))
 
     def verify(item):
         url, expected = item
@@ -89,7 +95,7 @@ with tempfile.TemporaryDirectory(prefix='selectblocks-apt-') as temp:
 
     requests = list(dict(requests).items())
     results = list(ThreadPoolExecutor(max_workers=8).map(verify, requests))
-    report = '# Live APT verification\n\nChecked: ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\n\nUser-Agent: Sileo/2.5 APT-HTTP/1.3\n\n| Result | URL |\n| --- | --- |\n' + '\n'.join(row for ok, row in results) + '\n'
+    report = '# Live APT verification (raw apt mirror)\n\nCanonical source URLs use GitHub Pages and are verified after deployment by repo/verify_pages.py.\n\nChecked: ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\n\nUser-Agent: Sileo/2.5 APT-HTTP/1.3\n\n| Result | URL |\n| --- | --- |\n' + '\n'.join(row for ok, row in results) + '\n'
     (root / 'repository-health.md').write_text(report)
     git('add', 'repository-health.md')
     git('commit', '-m', 'Record live HTTP and package-byte verification')

@@ -165,8 +165,10 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', args.repository):
         raise ValueError('Invalid repository name')
     owner, repo = args.repository.split('/')
-    base_url = (args.base_url or 'https://raw.githubusercontent.com/' + owner.lower() + '/' + repo.lower() + '/apt/').rstrip('/') + '/'
     web_url = 'https://' + owner.lower() + '.github.io/' + repo + '/'
+    # GitHub Pages is the canonical public source. The raw apt branch is a
+    # technical mirror verified by publish.py, never the default client URL.
+    base_url = (args.base_url or web_url).rstrip('/') + '/'
     if not base_url.startswith('https://'):
         raise ValueError('The public APT URL must use HTTPS')
     release = json.loads(subprocess.check_output(['gh', 'api', 'repos/' + args.repository + '/releases/latest'], text=True))

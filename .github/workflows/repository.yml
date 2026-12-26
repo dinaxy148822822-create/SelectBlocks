@@ -104,3 +104,7 @@ jobs:
       - name: Deploy APT repository
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - name: Verify live GitHub Pages repository
+        run: |
+          python3 repo/verify_pages.py "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
