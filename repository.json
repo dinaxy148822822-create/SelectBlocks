@@ -2,34 +2,34 @@
   "repository": "https://github.com/dinaxy148822822-create/SelectBlocks",
   "release": "https://github.com/dinaxy148822822-create/SelectBlocks/releases/tag/v1.2.0",
   "version": "1.2.0",
-  "base": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/",
+  "base": "https://dinaxy148822822-create.github.io/SelectBlocks/",
   "entries": [
     {
       "variant": "rootful-legacy",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/",
       "version": "1.2.0",
       "depends": "firmware (>= 12.0), firmware (<< 14.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/pool/SelectBlocks_1.2.0_rootful-legacy.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/package-icon-290af1fe6368.png"
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/pool/SelectBlocks_1.2.0_rootful-legacy.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/package-icon-290af1fe6368.png"
     },
     {
       "variant": "rootful",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/",
       "version": "1.2.0",
       "depends": "firmware (>= 14.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/pool/SelectBlocks_1.2.0_rootful.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/package-icon-290af1fe6368.png"
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/pool/SelectBlocks_1.2.0_rootful.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/package-icon-290af1fe6368.png"
     },
     {
       "variant": "rootless",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/",
       "version": "1.2.0",
       "depends": "firmware (>= 15.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/pool/SelectBlocks_1.2.0_rootless.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/package-icon-290af1fe6368.png"
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/pool/SelectBlocks_1.2.0_rootless.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/package-icon-290af1fe6368.png"
     }
   ],
   "signed": false,
@@ -40,12 +40,12 @@
       "repository": "https://github.com/dinaxy148822822-create/SelectPacman",
       "release": "https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0",
       "variant": "rootless",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/",
       "version": "1.0.0",
       "depends": "firmware (>= 15.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/pool/SelectPacman_1.0.0_rootless.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/selectpacman-icon-ff8f17005b03.png",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/pool/SelectPacman_1.0.0_rootless.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/selectpacman-icon-ff8f17005b03.png",
       "description": "Maze-chase arcade game with chiptune effects and multilingual selection triggers. rootless iOS 15+; arm64 and modern arm64e."
     },
     {
@@ -54,12 +54,12 @@
       "repository": "https://github.com/dinaxy148822822-create/SelectPacman",
       "release": "https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0",
       "variant": "rootful",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/",
       "version": "1.0.0",
       "depends": "firmware (>= 14.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/pool/SelectPacman_1.0.0_rootful.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/rootful/selectpacman-icon-ff8f17005b03.png",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/pool/SelectPacman_1.0.0_rootful.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/selectpacman-icon-ff8f17005b03.png",
       "description": "Maze-chase arcade game with chiptune effects and multilingual selection triggers. rootful iOS 14+; arm64 and modern arm64e."
     },
     {
@@ -68,12 +68,12 @@
       "repository": "https://github.com/dinaxy148822822-create/SelectPacman",
       "release": "https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0",
       "variant": "rootful-legacy",
-      "url": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/",
       "version": "1.0.0",
       "depends": "firmware (>= 12.0), firmware (<< 14.0), mobilesubstrate",
-      "file": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/pool/SelectPacman_1.0.0_rootful-legacy.deb",
-      "icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/icon-7c92cd9bb0af.png",
-      "package_icon": "https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/selectpacman-icon-ff8f17005b03.png",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/pool/SelectPacman_1.0.0_rootful-legacy.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/selectpacman-icon-ff8f17005b03.png",
       "description": "Maze-chase arcade game with chiptune effects and multilingual selection triggers. rootful iOS 12-13; arm64 only, no legacy arm64e system apps."
     }
   ]

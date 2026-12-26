@@ -14,7 +14,7 @@ MD5sum: 3982e1f0462bd5a597d2b90f20356a3e
 SHA256: 919d238c46026415cb190afa598dee61b9529f7d93d2c8eee425dba45e039ee9
 SHA512: 0cba186643a8b75182c09ce8b20eaa692417bcdd9080543585a73b01873d96777d325baf5f2710ed3f5bfcbb81b9d00c497d96cb207d009b00ae339baea25fc6
 Depiction: https://dinaxy148822822-create.github.io/SelectBlocks/legacy/
-Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/package-icon-290af1fe6368.png
+Icon: https://dinaxy148822822-create.github.io/SelectBlocks/legacy/package-icon-290af1fe6368.png
 
 Package: local.selectpacman
 Name: SelectPacman
@@ -31,6 +31,6 @@ Size: 38370
 MD5sum: dfc1e6815826e55f25740f53162cdfd7
 SHA256: bdc0fc61524609510a42f5b2f5e48f717c2d45aec3e178d1762619d3306a62d5
 SHA512: 0d26b083b3dce56d82fedec2b14a61d8cdfb5bce92c618c2564eaabeb359bcb177b306f9d736b4dd28d38ba5eaaa3ed27be34eb4444efb26fca30be22be6e510
-Icon: https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/legacy/selectpacman-icon-ff8f17005b03.png
+Icon: https://dinaxy148822822-create.github.io/SelectBlocks/legacy/selectpacman-icon-ff8f17005b03.png
 Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.0.0
 
