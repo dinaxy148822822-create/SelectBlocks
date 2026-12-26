@@ -46,7 +46,9 @@ with tempfile.TemporaryDirectory(prefix='selectblocks-apt-') as temp:
     git('add', '--all')
     if subprocess.run(['git', '-C', str(root), 'diff', '--cached', '--quiet']).returncode:
         git('commit', '-m', 'Publish SelectBlocks APT ' + config['version'])
-        git('push', 'origin', 'HEAD:refs/heads/apt')
+    git('push', 'origin', 'HEAD:refs/heads/apt')
+    # Keep a second branch name in sync for immutable CDN fallbacks (jsDelivr).
+    git('push', 'origin', 'HEAD:refs/heads/sayadev')
 
     # Canonical package/page links target GitHub Pages. Verify the raw apt
     # mirror here because it is reachable from CI before Pages deploys; the

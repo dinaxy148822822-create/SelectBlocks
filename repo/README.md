@@ -22,6 +22,8 @@
 
 `https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/`
 
+Если GitHub (`raw`/Pages) недоступен из вашей сети, используйте CDN-зеркало jsDelivr: `https://cdn.jsdelivr.net/gh/dinaxy148822822-create/selectblocks@sayadev/` (ветка `sayadev` синхронизируется с `apt` при каждой публикации; для rootful/legacy добавьте `rootful/` или `legacy/` в конец).
+
 `repository-health.md` в ветке `apt` содержит результаты живой HTTP/SHA-256 проверки зеркала. Канонический адрес страницы проверяется отдельным шагом после деплоя (`repo/verify_pages.py`). Если `raw.githubusercontent.com` недоступен, используйте основной адрес GitHub Pages.
 
 ## English
@@ -34,7 +36,7 @@ The source indexes SelectBlocks from its latest stable GitHub release plus Selec
 
 ### Fallback mirror
 
-The `apt` branch remains a technical mirror used by CI for byte verification: `https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/`. Use it only as a fallback when GitHub Pages is unavailable; canonical icon and index links point to GitHub Pages. `repository-health.md` on that branch records live HTTP and SHA-256 results for the mirror.
+The `apt` branch remains a technical mirror used by CI for byte verification: `https://raw.githubusercontent.com/dinaxy148822822-create/selectblocks/apt/`. Use it only as a fallback when GitHub Pages is unavailable; canonical icon and index links point to GitHub Pages. When GitHub (`raw`/Pages) is blocked by your network, use the jsDelivr CDN mirror: `https://cdn.jsdelivr.net/gh/dinaxy148822822-create/selectblocks@sayadev/` (the `sayadev` branch is synced with `apt` on every publication; append `rootful/` or `legacy/` for those channels). `repository-health.md` on that branch records live HTTP and SHA-256 results for the mirror.
 
 ## Technical layout
 
