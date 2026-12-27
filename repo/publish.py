@@ -48,7 +48,9 @@ with tempfile.TemporaryDirectory(prefix='selectblocks-apt-') as temp:
         git('commit', '-m', 'Publish SelectBlocks APT ' + config['version'])
     git('push', 'origin', 'HEAD:refs/heads/apt')
     # Keep a second branch name in sync for immutable CDN fallbacks (jsDelivr).
-    git('push', 'origin', 'HEAD:refs/heads/sayadev')
+    # Both branches are generated mirrors, so force-update sayadev to the exact
+    # same commit (a fresh runner never has the previous sayadev tip locally).
+    git('push', '--force', 'origin', 'HEAD:refs/heads/sayadev')
 
     # Canonical package/page links target GitHub Pages. Verify the raw apt
     # mirror here because it is reachable from CI before Pages deploys; the
@@ -102,6 +104,7 @@ with tempfile.TemporaryDirectory(prefix='selectblocks-apt-') as temp:
     git('add', 'repository-health.md')
     git('commit', '-m', 'Record live HTTP and package-byte verification')
     git('push', 'origin', 'HEAD:refs/heads/apt')
+    git('push', '--force', 'origin', 'HEAD:refs/heads/sayadev')
     print(report)
     if not all(ok for ok, row in results):
         raise SystemExit('Live APT checks failed; see apt branch repository-health.md')
