@@ -51,19 +51,19 @@ PINNED_PACKAGES = [
         'variants': {
             'rootless': {
                 'file': 'SelectFlappy_1.0.0_rootless.deb',
-                'sha256': '3df948e7c614bfbc8e1b7267d709dc08d9246dc189e5196f0fd0ae0565f9cbf7',
+                'sha256': 'c1310865f69a90555ce3afd876ff7a6dc76777bfa513ca2b0554511a43b16037',
                 'architecture': 'iphoneos-arm64',
                 'requires': ('firmware (>= 15.0)',),
             },
             'rootful': {
                 'file': 'SelectFlappy_1.0.0_rootful.deb',
-                'sha256': 'd115f3ec5a66f37d3c432abad451e870d606662c61883a690cf88477f4373273',
+                'sha256': '40733188b06e5d73d04b16546100d5f1e63f786bb5748d78cfb3abb16ce8b3e5',
                 'architecture': 'iphoneos-arm',
                 'requires': ('firmware (>= 14.0)',),
             },
             'rootful-legacy': {
                 'file': 'SelectFlappy_1.0.0_rootful-legacy.deb',
-                'sha256': '6110245cdfdb305344272fafed0ec722a4a26a698c578c601bfb6c0bd4a20b87',
+                'sha256': '256392158c39e7d026fdb69b47b940c04f13848c276b8fea0b923647b66aba7f',
                 'architecture': 'iphoneos-arm',
                 'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
             },
