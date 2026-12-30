@@ -317,23 +317,32 @@ class RepositoryTests(unittest.TestCase):
         self.assertNotIn('/*REPOSITORY_DATA*/', page)
         self.assertIn('\\u003c/script>', page)
 
-    def test_pinned_selectpacman_metadata(self):
-        from extra_packages import PINNED, validate_pinned_metadata
-        self.assertEqual(PINNED['repository'], 'dinaxy148822822-create/SelectPacman')
-        self.assertEqual(set(PINNED['variants']), set(CHANNELS))
-        for variant, spec in PINNED['variants'].items():
-            self.assertRegex(spec['sha256'], r'^[0-9a-f]{64}$')
-            self.assertEqual(spec['architecture'], CHANNELS[variant]['arch'])
-            meta = {'Package': 'local.selectpacman', 'Name': 'SelectPacman', 'Version': PINNED['version'], 'Architecture': spec['architecture'], 'Depends': ', '.join(spec['requires']) + ', mobilesubstrate'}
-            validate_pinned_metadata(meta, variant)
-            wrong_arch = 'iphoneos-arm' if spec['architecture'] == 'iphoneos-arm64' else 'iphoneos-arm64'
-            with self.assertRaisesRegex(ValueError, 'architecture'):
-                validate_pinned_metadata(dict(meta, Architecture=wrong_arch), variant)
-            with self.assertRaisesRegex(ValueError, 'firmware'):
-                validate_pinned_metadata(dict(meta, Depends='mobilesubstrate'), variant)
-            with self.assertRaisesRegex(ValueError, 'identifier'):
-                validate_pinned_metadata(dict(meta, Package='local.selectblocks'), variant)
-        self.assertIn('firmware (<< 14.0)', PINNED['variants']['rootful-legacy']['requires'])
+    def test_pinned_packages_metadata(self):
+        from extra_packages import PINNED_PACKAGES, package_icon_bytes, validate_pinned_metadata
+        expected = {
+            'local.selectpacman': ('dinaxy148822822-create/SelectPacman', 'SelectPacman'),
+            'local.selectflappy': ('dinaxy148822822-create/SelectFlappy', 'SelectFlappy'),
+        }
+        self.assertEqual({p['package'] for p in PINNED_PACKAGES}, set(expected))
+        for pinned in PINNED_PACKAGES:
+            self.assertEqual((pinned['repository'], pinned['name']), expected[pinned['package']])
+            self.assertEqual(set(pinned['variants']), set(CHANNELS))
+            self.assertTrue(package_icon_bytes(pinned).startswith(b'\x89PNG\r\n\x1a\n'))
+            for variant, spec in pinned['variants'].items():
+                self.assertRegex(spec['sha256'], r'^[0-9a-f]{64}$')
+                self.assertEqual(spec['architecture'], CHANNELS[variant]['arch'])
+                meta = {'Package': pinned['package'], 'Name': pinned['name'], 'Version': pinned['version'], 'Architecture': spec['architecture'], 'Depends': ', '.join(spec['requires']) + ', mobilesubstrate'}
+                validate_pinned_metadata(meta, variant, pinned)
+                wrong_arch = 'iphoneos-arm' if spec['architecture'] == 'iphoneos-arm64' else 'iphoneos-arm64'
+                with self.assertRaisesRegex(ValueError, 'architecture'):
+                    validate_pinned_metadata(dict(meta, Architecture=wrong_arch), variant, pinned)
+                with self.assertRaisesRegex(ValueError, 'firmware'):
+                    validate_pinned_metadata(dict(meta, Depends='mobilesubstrate'), variant, pinned)
+                with self.assertRaisesRegex(ValueError, 'identifier'):
+                    validate_pinned_metadata(dict(meta, Package='local.selectblocks'), variant, pinned)
+                with self.assertRaisesRegex(ValueError, 'name'):
+                    validate_pinned_metadata(dict(meta, Name='SelectOther'), variant, pinned)
+            self.assertIn('firmware (<< 14.0)', pinned['variants']['rootful-legacy']['requires'])
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 """Additional pinned packages for the sayadev APT source.
 
-SelectPacman is published from its own signed-off GitHub release, pinned by tag and
+Each package is published from its own GitHub release, pinned by tag and
 SHA-256 here so that updating it always requires a deliberate code change.
 """
 import bz2
@@ -12,33 +12,64 @@ import subprocess
 import urllib.request
 
 
-PINNED = {
-    'repository': 'dinaxy148822822-create/SelectPacman',
-    'tag': 'v1.1.0',
-    'version': '1.1.0',
-    'package': 'local.selectpacman',
-    'name': 'SelectPacman',
-    'variants': {
-        'rootless': {
-            'file': 'SelectPacman_1.1.0_rootless.deb',
-            'sha256': '5f017c5707e859eeafd14c905c81279a13ea859dad5bc4248ce148407a46cb48',
-            'architecture': 'iphoneos-arm64',
-            'requires': ('firmware (>= 15.0)',),
-        },
-        'rootful': {
-            'file': 'SelectPacman_1.1.0_rootful.deb',
-            'sha256': 'd992b56c9dbb07a2f0876322d4ff541bddc3c56183fd7fb44b7cdb34d6686836',
-            'architecture': 'iphoneos-arm',
-            'requires': ('firmware (>= 14.0)',),
-        },
-        'rootful-legacy': {
-            'file': 'SelectPacman_1.1.0_rootful-legacy.deb',
-            'sha256': '4bd46e42e97a7b0f013c4a711e04d357c28e117f279b538504da09c60af4b692',
-            'architecture': 'iphoneos-arm',
-            'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
+PINNED_PACKAGES = [
+    {
+        'repository': 'dinaxy148822822-create/SelectPacman',
+        'tag': 'v1.1.0',
+        'version': '1.1.0',
+        'package': 'local.selectpacman',
+        'name': 'SelectPacman',
+        'icon': 'selectpacman-icon.png',
+        'variants': {
+            'rootless': {
+                'file': 'SelectPacman_1.1.0_rootless.deb',
+                'sha256': '5f017c5707e859eeafd14c905c81279a13ea859dad5bc4248ce148407a46cb48',
+                'architecture': 'iphoneos-arm64',
+                'requires': ('firmware (>= 15.0)',),
+            },
+            'rootful': {
+                'file': 'SelectPacman_1.1.0_rootful.deb',
+                'sha256': 'd992b56c9dbb07a2f0876322d4ff541bddc3c56183fd7fb44b7cdb34d6686836',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 14.0)',),
+            },
+            'rootful-legacy': {
+                'file': 'SelectPacman_1.1.0_rootful-legacy.deb',
+                'sha256': '4bd46e42e97a7b0f013c4a711e04d357c28e117f279b538504da09c60af4b692',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
+            },
         },
     },
-}
+    {
+        'repository': 'dinaxy148822822-create/SelectFlappy',
+        'tag': 'v1.0.0',
+        'version': '1.0.0',
+        'package': 'local.selectflappy',
+        'name': 'SelectFlappy',
+        'icon': 'selectflappy-icon.png',
+        'variants': {
+            'rootless': {
+                'file': 'SelectFlappy_1.0.0_rootless.deb',
+                'sha256': '3df948e7c614bfbc8e1b7267d709dc08d9246dc189e5196f0fd0ae0565f9cbf7',
+                'architecture': 'iphoneos-arm64',
+                'requires': ('firmware (>= 15.0)',),
+            },
+            'rootful': {
+                'file': 'SelectFlappy_1.0.0_rootful.deb',
+                'sha256': 'd115f3ec5a66f37d3c432abad451e870d606662c61883a690cf88477f4373273',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 14.0)',),
+            },
+            'rootful-legacy': {
+                'file': 'SelectFlappy_1.0.0_rootful-legacy.deb',
+                'sha256': '6110245cdfdb305344272fafed0ec722a4a26a698c578c601bfb6c0bd4a20b87',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
+            },
+        },
+    },
+]
 
 
 def append_record(folder, record):
@@ -62,28 +93,28 @@ def append_record(folder, record):
     (folder / 'Release').write_text(release)
 
 
-def validate_pinned_metadata(meta, variant):
-    """Reject anything that is not the pinned SelectPacman build for this channel."""
-    spec = PINNED['variants'][variant]
-    if meta.get('Package') != PINNED['package']:
-        raise ValueError('Unexpected SelectPacman package identifier')
-    if meta.get('Name') != PINNED['name']:
-        raise ValueError('Unexpected SelectPacman package name')
-    if meta.get('Version') != PINNED['version']:
-        raise ValueError('Unexpected SelectPacman package version')
+def validate_pinned_metadata(meta, variant, pinned, role='Pinned package'):
+    """Reject anything that is not the pinned build for this channel."""
+    spec = pinned['variants'][variant]
+    if meta.get('Package') != pinned['package']:
+        raise ValueError('Unexpected ' + pinned['name'] + ' package identifier')
+    if meta.get('Name') != pinned['name']:
+        raise ValueError('Unexpected ' + pinned['name'] + ' package name')
+    if meta.get('Version') != pinned['version']:
+        raise ValueError('Unexpected ' + pinned['name'] + ' package version')
     if meta.get('Architecture') != spec['architecture']:
-        raise ValueError('SelectPacman architecture does not match its channel')
+        raise ValueError(pinned['name'] + ' architecture does not match its channel')
     depends = meta.get('Depends', '')
     if any(requirement not in depends for requirement in spec['requires']):
-        raise ValueError('SelectPacman firmware requirements missing')
+        raise ValueError(pinned['name'] + ' firmware requirements missing')
     if 'mobilesubstrate' not in depends:
-        raise ValueError('SelectPacman MobileSubstrate dependency missing')
+        raise ValueError(pinned['name'] + ' MobileSubstrate dependency missing')
 
 
-def package_icon_bytes():
-    icon = (Path(__file__).with_name('selectpacman-icon.png')).read_bytes()
+def package_icon_bytes(pinned):
+    icon = Path(__file__).with_name(pinned['icon']).read_bytes()
     if not icon.startswith(b'\x89PNG\r\n\x1a\n') or len(icon) > 1024 * 1024:
-        raise ValueError('SelectPacman icon is not a safe PNG')
+        raise ValueError(pinned['name'] + ' icon is not a safe PNG')
     return icon
 
 
@@ -103,60 +134,61 @@ def download(url, limit):
 
 
 def publish_pinned(out, base_url, entries, workdir):
-    # User-requested packages. Updating SelectPacman requires a deliberate code change.
-    # Only public HTTPS URLs are used: GITHUB_TOKEN in this repository cannot read another repository.
+    # User-requested packages. Updating any pinned package requires a deliberate code change.
+    # Only public HTTPS URLs are used: GITHUB_TOKEN in this repository cannot read other repositories.
     out = Path(out)
     workdir = Path(workdir)
-    repository = PINNED['repository']
-    tag = PINNED['tag']
-    release_url = 'https://github.com/' + repository + '/releases/tag/' + tag
-    icon = package_icon_bytes()
-    icon_name = 'selectpacman-icon-' + hashlib.sha256(icon).hexdigest()[:12] + '.png'
     from build import CHANNELS, fields, validate_release_fields
     extra = []
-    for variant, spec in PINNED['variants'].items():
-        name = spec['file']
-        url = 'https://github.com/' + repository + '/releases/download/' + tag + '/' + name
-        data = download(url, 50 * 1024 * 1024)
-        digest = hashlib.sha256(data).hexdigest()
-        if digest != spec['sha256']:
-            raise ValueError('Pinned SelectPacman bytes do not match the approved release: ' + variant)
-        deb = workdir / name
-        deb.write_bytes(data)
-        meta = fields(subprocess.check_output(['dpkg-deb', '--field', str(deb)], text=True))
-        validate_pinned_metadata(meta, variant)
-        subprocess.run(['dpkg-deb', '--contents', str(deb)], check=True, stdout=subprocess.DEVNULL)
-        channel = CHANNELS[variant]
-        folder = out / channel['path'] if channel['path'] else out
-        channel_url = next(entry['url'] for entry in entries if entry['variant'] == variant)
-        shutil.copyfile(deb, folder / 'pool' / name)
-        (folder / icon_name).write_bytes(icon)
-        for key in ('Filename', 'Size', 'MD5sum', 'SHA1', 'SHA256', 'SHA512', 'Depiction', 'SileoDepiction', 'Icon'):
-            meta.pop(key, None)
-        meta.update({
-            'Filename': 'pool/' + name,
-            'Size': str(len(data)),
-            'MD5sum': hashlib.md5(data).hexdigest(),
-            'SHA256': digest,
-            'SHA512': hashlib.sha512(data).hexdigest(),
-            'Icon': channel_url + icon_name,
-            'Depiction': release_url,
-        })
-        append_record(folder, meta)
-        validate_release_fields((folder / 'Release').read_text(), channel['arch'])
-        source_icon = next(entry['icon'] for entry in entries if entry['variant'] == variant)
-        extra.append({
-            'package': PINNED['package'],
-            'name': PINNED['name'],
-            'repository': 'https://github.com/' + repository,
-            'release': release_url,
-            'variant': variant,
-            'url': channel_url,
-            'version': meta['Version'],
-            'depends': meta['Depends'],
-            'file': channel_url + 'pool/' + name,
-            'icon': source_icon,
-            'package_icon': channel_url + icon_name,
-            'description': meta.get('Description', ''),
-        })
+    for pinned in PINNED_PACKAGES:
+        repository = pinned['repository']
+        tag = pinned['tag']
+        release_url = 'https://github.com/' + repository + '/releases/tag/' + tag
+        icon = package_icon_bytes(pinned)
+        icon_name = pinned['name'].lower() + '-icon-' + hashlib.sha256(icon).hexdigest()[:12] + '.png'
+        for variant, spec in pinned['variants'].items():
+            name = spec['file']
+            url = 'https://github.com/' + repository + '/releases/download/' + tag + '/' + name
+            data = download(url, 50 * 1024 * 1024)
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != spec['sha256']:
+                raise ValueError('Pinned ' + pinned['name'] + ' bytes do not match the approved release: ' + variant)
+            deb = workdir / name
+            deb.write_bytes(data)
+            meta = fields(subprocess.check_output(['dpkg-deb', '--field', str(deb)], text=True))
+            validate_pinned_metadata(meta, variant, pinned)
+            subprocess.run(['dpkg-deb', '--contents', str(deb)], check=True, stdout=subprocess.DEVNULL)
+            channel = CHANNELS[variant]
+            folder = out / channel['path'] if channel['path'] else out
+            channel_url = next(entry['url'] for entry in entries if entry['variant'] == variant)
+            shutil.copyfile(deb, folder / 'pool' / name)
+            (folder / icon_name).write_bytes(icon)
+            for key in ('Filename', 'Size', 'MD5sum', 'SHA1', 'SHA256', 'SHA512', 'Depiction', 'SileoDepiction', 'Icon'):
+                meta.pop(key, None)
+            meta.update({
+                'Filename': 'pool/' + name,
+                'Size': str(len(data)),
+                'MD5sum': hashlib.md5(data).hexdigest(),
+                'SHA256': digest,
+                'SHA512': hashlib.sha512(data).hexdigest(),
+                'Icon': channel_url + icon_name,
+                'Depiction': release_url,
+            })
+            append_record(folder, meta)
+            validate_release_fields((folder / 'Release').read_text(), channel['arch'])
+            source_icon = next(entry['icon'] for entry in entries if entry['variant'] == variant)
+            extra.append({
+                'package': pinned['package'],
+                'name': pinned['name'],
+                'repository': 'https://github.com/' + repository,
+                'release': release_url,
+                'variant': variant,
+                'url': channel_url,
+                'version': meta['Version'],
+                'depends': meta['Depends'],
+                'file': channel_url + 'pool/' + name,
+                'icon': source_icon,
+                'package_icon': channel_url + icon_name,
+                'description': meta.get('Description', ''),
+            })
     return extra
