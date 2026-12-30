@@ -34,3 +34,21 @@ SHA512: 44cb7b4ba161e67b050bf4ae534feda040f61baa9ebac4d4125b9c4244c2c071aa96914f
 Icon: https://dinaxy148822822-create.github.io/SelectBlocks/selectpacman-icon-ff8f17005b03.png
 Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v1.1.0
 
+Package: local.selectflappy
+Name: SelectFlappy
+Version: 1.0.2
+Installed-Size: 193
+Architecture: iphoneos-arm64
+Description: One-button pixel-art flying game with chiptune effects and multilingual selection triggers. rootless iOS 15+; arm64 and modern arm64e.
+Maintainer: Local Build
+Author: Local Build
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: pool/SelectFlappy_1.0.2_rootless.deb
+Size: 69592
+MD5sum: 5d0da4df8edf7dbfffec1c22516f9cbf
+SHA256: 7037459860bc72aeb64a6afabecabc7259527c33fae045e70d054414804fcf6d
+SHA512: 7ee55a7bdd39ee9261d4c781ce9a9ec4123d06e45a5c18da563db770a1fce93f96a2a53de8465bdacd8f4842d7cff199007890e1357b18853bb599e55b85ebfa
+Icon: https://dinaxy148822822-create.github.io/SelectBlocks/selectflappy-icon-72a1c9c6def5.png
+Depiction: https://github.com/dinaxy148822822-create/SelectFlappy/releases/tag/v1.0.2
+
