@@ -36,19 +36,19 @@ Depiction: https://github.com/dinaxy148822822-create/SelectPacman/releases/tag/v
 
 Package: local.selectflappy
 Name: SelectFlappy
-Version: 1.0.2
-Installed-Size: 194
+Version: 1.0.3
+Installed-Size: 177
 Architecture: iphoneos-arm
 Description: One-button pixel-art flying game with chiptune effects and multilingual selection triggers. rootful iOS 12-13; arm64 only, no legacy arm64e system apps.
 Maintainer: Local Build
 Author: Local Build
 Section: Tweaks
 Depends: firmware (>= 12.0), firmware (<< 14.0), mobilesubstrate
-Filename: pool/SelectFlappy_1.0.2_rootful-legacy.deb
-Size: 70474
-MD5sum: f5c06b3add6a88041966b95e39daaece
-SHA256: 372c9df04c864716da58835cc8fc693df51673ee16a25a1c2ca0a7b023882afd
-SHA512: 37229e21bdff8c8f017b64643e20883706da59d68c499a9092f7a53ee4ca720467002bf3396c0913c6424f6e76b3a6ca6ef77e88510d579fdbf9ad34e9fbc516
+Filename: pool/SelectFlappy_1.0.3_rootful-legacy.deb
+Size: 68596
+MD5sum: 4fa1f6eafe271d76ea227974e26d8db0
+SHA256: 87e001980bb8c8e2c3cc46a6ed501f199c72e056808ee4ce3a036abd6991fb88
+SHA512: 055199c3890da08d4dff2f57b1688f2b8f6160ba036c4b718dc0ac525bb8a3d029340f09e8cd086f6c90e7b587e703f0b96791e858452dfbeaf1b9d1f9fa6add
 Icon: https://dinaxy148822822-create.github.io/SelectBlocks/legacy/selectflappy-icon-72a1c9c6def5.png
-Depiction: https://github.com/dinaxy148822822-create/SelectFlappy/releases/tag/v1.0.2
+Depiction: https://github.com/dinaxy148822822-create/SelectFlappy/releases/tag/v1.0.3
 
