@@ -117,6 +117,48 @@
       "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/icon-7c92cd9bb0af.png",
       "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/selectflappy-icon-72a1c9c6def5.png",
       "description": "One-button pixel-art flying game with chiptune effects and multilingual selection triggers. rootful iOS 12-13; arm64 only, no legacy arm64e system apps."
+    },
+    {
+      "package": "local.selectchess",
+      "name": "SelectChess",
+      "repository": "https://github.com/dinaxy148822822-create/SelectChess",
+      "release": "https://github.com/dinaxy148822822-create/SelectChess/releases/tag/v1.0.0",
+      "variant": "rootless",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/",
+      "version": "1.0.0",
+      "depends": "firmware (>= 15.0), mobilesubstrate",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/pool/SelectChess_1.0.0_rootless.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/selectchess-icon-5c5f3459b9bc.png",
+      "description": "Chess against a local computer from 400 to 1800 Elo with original pieces, hints, undo and multilingual selection triggers. rootless iOS 15+; arm64."
+    },
+    {
+      "package": "local.selectchess",
+      "name": "SelectChess",
+      "repository": "https://github.com/dinaxy148822822-create/SelectChess",
+      "release": "https://github.com/dinaxy148822822-create/SelectChess/releases/tag/v1.0.0",
+      "variant": "rootful",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/",
+      "version": "1.0.0",
+      "depends": "firmware (>= 14.0), mobilesubstrate",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/pool/SelectChess_1.0.0_rootful.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/rootful/selectchess-icon-5c5f3459b9bc.png",
+      "description": "Chess against a local computer from 400 to 1800 Elo with original pieces, hints, undo and multilingual selection triggers. rootful iOS 14+; arm64."
+    },
+    {
+      "package": "local.selectchess",
+      "name": "SelectChess",
+      "repository": "https://github.com/dinaxy148822822-create/SelectChess",
+      "release": "https://github.com/dinaxy148822822-create/SelectChess/releases/tag/v1.0.0",
+      "variant": "rootful-legacy",
+      "url": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/",
+      "version": "1.0.0",
+      "depends": "firmware (>= 12.0), firmware (<< 14.0), mobilesubstrate",
+      "file": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/pool/SelectChess_1.0.0_rootful-legacy.deb",
+      "icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/icon-7c92cd9bb0af.png",
+      "package_icon": "https://dinaxy148822822-create.github.io/SelectBlocks/legacy/selectchess-icon-5c5f3459b9bc.png",
+      "description": "Chess against a local computer from 400 to 1800 Elo with original pieces, hints, undo and multilingual selection triggers. rootful iOS 12-13; arm64."
     }
   ]
 }
