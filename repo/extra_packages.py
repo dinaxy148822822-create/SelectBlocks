@@ -69,6 +69,34 @@ PINNED_PACKAGES = [
             },
         },
     },
+    {
+        'repository': 'dinaxy148822822-create/SelectChess',
+        'tag': 'v1.0.0',
+        'version': '1.0.0',
+        'package': 'local.selectchess',
+        'name': 'SelectChess',
+        'icon': 'selectchess-icon.png',
+        'variants': {
+            'rootless': {
+                'file': 'SelectChess_1.0.0_rootless.deb',
+                'sha256': '58a444bd7325468eeadd94504bdd11c4b9074e500df45348c4aef7cc2b9feaed',
+                'architecture': 'iphoneos-arm64',
+                'requires': ('firmware (>= 15.0)',),
+            },
+            'rootful': {
+                'file': 'SelectChess_1.0.0_rootful.deb',
+                'sha256': 'b09f07c1ea4b7f3537bcab73a63f8475226f5ff93e947436ea22ee0946d7bdfc',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 14.0)',),
+            },
+            'rootful-legacy': {
+                'file': 'SelectChess_1.0.0_rootful-legacy.deb',
+                'sha256': '6871832fcd2cd47f94e714e0654e84fd4dd816640d61f4d8ab2fa14df8afe301',
+                'architecture': 'iphoneos-arm',
+                'requires': ('firmware (>= 12.0)', 'firmware (<< 14.0)'),
+            },
+        },
+    },
 ]
 
 

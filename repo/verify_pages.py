@@ -50,7 +50,7 @@ def main():
             if stanza.strip():
                 record = fields(stanza)
                 packages.setdefault(record.get('Package', ''), []).append(record)
-        for expected in ('local.selectblocks', 'local.selectpacman', 'local.selectflappy'):
+        for expected in ('local.selectblocks', 'local.selectpacman', 'local.selectflappy', 'local.selectchess'):
             if expected not in packages:
                 raise SystemExit('Missing ' + expected + ' in ' + root + 'Packages')
 

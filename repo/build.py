@@ -322,6 +322,7 @@ class RepositoryTests(unittest.TestCase):
         expected = {
             'local.selectpacman': ('dinaxy148822822-create/SelectPacman', 'SelectPacman'),
             'local.selectflappy': ('dinaxy148822822-create/SelectFlappy', 'SelectFlappy'),
+            'local.selectchess': ('dinaxy148822822-create/SelectChess', 'SelectChess'),
         }
         self.assertEqual({p['package'] for p in PINNED_PACKAGES}, set(expected))
         for pinned in PINNED_PACKAGES:
