@@ -54,19 +54,19 @@ Depiction: https://github.com/dinaxy148822822-create/SelectFlappy/releases/tag/v
 
 Package: local.selectchess
 Name: SelectChess
-Description: Chess against a local computer from 400 to 1800 Elo with original pieces, hints, undo and multilingual selection triggers. rootless iOS 15+; arm64.
+Description: Chess against a local computer from 400 to 1500 Elo with original pieces, hints, undo and multilingual selection triggers. rootless iOS 15+; arm64.
 Maintainer: Local Build
 Author: Local Build
 Section: Tweaks
 Depends: firmware (>= 15.0), mobilesubstrate
 Architecture: iphoneos-arm64
-Version: 1.0.0
+Version: 1.0.1
 Installed-Size: 328
-Filename: pool/SelectChess_1.0.0_rootless.deb
-Size: 154114
-MD5sum: 64c4a3df83d07497e2f85ba5b984f4de
-SHA256: 58a444bd7325468eeadd94504bdd11c4b9074e500df45348c4aef7cc2b9feaed
-SHA512: f8e8ec6cb466530b3440969a054ad5823faf6fe253572e9420a4cfa20fc82124e94ebff4d57008a0d5e6901d5842df57511c2c82b7335ca64be56fa297ad5bc0
+Filename: pool/SelectChess_1.0.1_rootless.deb
+Size: 154004
+MD5sum: b966e10e0724d58230c35ae452e36bd5
+SHA256: 14e270357a2afeefce71180dde686e0c44e0b795bc0854a4726a275ef5fae4eb
+SHA512: 8c76befcbdb199b8768bbab6a3df23e9cf154ffe9880f3b3aae6a71323953196692b201c380db81cecb76764f5e932f4e79cfb3f5fce21d7ee8d2fe39b8b4787
 Icon: https://dinaxy148822822-create.github.io/SelectBlocks/selectchess-icon-5c5f3459b9bc.png
-Depiction: https://github.com/dinaxy148822822-create/SelectChess/releases/tag/v1.0.0
+Depiction: https://github.com/dinaxy148822822-create/SelectChess/releases/tag/v1.0.1
 
